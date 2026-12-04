@@ -26,13 +26,13 @@ jobs:
           unzip -q nuvyelo-site.zip -d _site -x 'assets/index-*' index.html BUILD-INFO.json
           unzip -q nuvyelo-editor-update.zip -d _site
           unzip -q "$RUNNER_TEMP/nuvyelo-desktop.zip" -d _site
-          echo 'afe1a585505cd918f2cc3fe3d9c0404d6be9da6a031d9f41923f6a87ebcf3719  nuvyelo-plasma-update.zip' | sha256sum --check --strict
+          echo 'e43f79e5811dc389aa99b5cb29ce87bc0f7b5243c7bd4e72b33f18f47ffd2237  nuvyelo-plasma-update.zip' | sha256sum --check --strict
           unzip -oq nuvyelo-plasma-update.zip -d _site
           linux_archive="_site/desktop/linux-x64/Nuvyelo-linux-x64.zip"
           cat plasma-desktop-parts/part-* > "$linux_archive"
-          echo "d4aa883e1ca2b6e40e505cdb8fb07dbc6c500c263c4c0297fba1385d6fc91db0  $linux_archive" | sha256sum --check --strict
+          echo "46a7761cbadeacb8125f471e8a3f71864d485023af0bb1215846fb3467428277  $linux_archive" | sha256sum --check --strict
           unzip -p "$linux_archive" Nuvyelo-linux-x64/theme-installer > _site/installers/linux-x64/theme-installer
-          echo '9b854891bda68ed7f2043bca1066e317f82eab2ed59ef6861ee07ef6b3e05041  _site/installers/linux-x64/theme-installer' | sha256sum --check --strict
+          echo '29958d8edf4d1dbf81271789dd031c08e157b42182635657a80130a2254ec6ab  _site/installers/linux-x64/theme-installer' | sha256sum --check --strict
           chmod 755 _site/installers/linux-x64/theme-installer
           test -f _site/index.html
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d
